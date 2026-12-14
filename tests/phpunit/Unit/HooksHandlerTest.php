@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Extension\BootstrapComponents\Tests\Unit;
 
+use MediaWiki\Content\Content;
 use MediaWiki\Extension\BootstrapComponents\BootstrapComponentsService;
 use MediaWiki\Extension\BootstrapComponents\ComponentLibrary;
 use MediaWiki\Extension\BootstrapComponents\HooksHandler;
@@ -10,6 +11,7 @@ use MediaWiki\Extension\BootstrapComponents\Tests\Fixtures\TestConfig;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Parser\Parser;
 use MediaWiki\Parser\ParserOutput;
+use MediaWiki\Title\Title;
 use PHPUnit\Framework\TestCase;
 use Skin;
 
@@ -81,6 +83,40 @@ class HooksHandlerTest extends TestCase {
 		$this->assertNotContains( 'ext.bootstrap.scripts', $parserOutput->getModuleStyles() );
 		$this->assertNotContains( 'ext.bootstrap.styles', $parserOutput->getModules() );
 		$this->assertNotContains( 'ext.bootstrap.scripts', $parserOutput->getModules() );
+	}
+
+	public function testOnContentAlterParserOutputAddsTheStylesFixToWikitext() {
+		$parserOutput = new ParserOutput();
+
+		$this->newHooksHandler()->onContentAlterParserOutput(
+			$this->contentWithModel( CONTENT_MODEL_WIKITEXT ), $this->createStub( Title::class ), $parserOutput
+		);
+
+		$this->assertContains( 'ext.bootstrapComponents.bootstrap.fix', $parserOutput->getModuleStyles() );
+	}
+
+	public function testOnContentAlterParserOutputIgnoresOtherContentModels() {
+		$parserOutput = new ParserOutput();
+
+		$this->newHooksHandler()->onContentAlterParserOutput(
+			$this->contentWithModel( CONTENT_MODEL_CSS ), $this->createStub( Title::class ), $parserOutput
+		);
+
+		$this->assertSame( [], $parserOutput->getModuleStyles() );
+	}
+
+	public function testOnGetDoubleUnderscoreIDsRegistersNoImageModal() {
+		$ids = [ 'notoc' ];
+
+		$this->newHooksHandler()->onGetDoubleUnderscoreIDs( $ids );
+
+		$this->assertSame( [ 'notoc', 'BSC_NO_IMAGE_MODAL' ], $ids );
+	}
+
+	private function contentWithModel( string $model ): Content {
+		$content = $this->createStub( Content::class );
+		$content->method( 'getModel' )->willReturn( $model );
+		return $content;
 	}
 
 	public function testOnParserAfterParseAddsStylesOnlyModuleToTheStylesQueue() {

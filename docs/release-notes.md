@@ -1,5 +1,12 @@
 ## Release Notes
 
+### BootstrapComponents 6.1.3
+
+Released on TBD
+
+Fixes:
+* fix pages parsed with Parsoid, the default from MediaWiki 1.47, showing `__NOIMAGEMODAL__` as text and missing the components' modules and Bootstrap itself on skins that do not ship it
+
 ### BootstrapComponents 6.1.2
 
 Released on 29-October-2026

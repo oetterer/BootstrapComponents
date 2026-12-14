@@ -4,10 +4,12 @@ namespace MediaWiki\Extension\BootstrapComponents;
 
 use Bootstrap\BootstrapManager;
 use MediaWiki\Config\Config;
+use MediaWiki\Content\Hook\ContentAlterParserOutputHook;
 use MediaWiki\Extension\BootstrapComponents\Hooks\OutputPageParserOutput;
 use MediaWiki\Extension\BootstrapComponents\Hooks\ParserFirstCallInit;
 use MediaWiki\Hook\BeforePageDisplayHook;
 use MediaWiki\Hook\GalleryGetModesHook;
+use MediaWiki\Hook\GetDoubleUnderscoreIDsHook;
 use MediaWiki\Hook\ImageBeforeProduceHTMLHook;
 use MediaWiki\Hook\InternalParseBeforeLinksHook;
 use MediaWiki\Hook\OutputPageParserOutputHook;
@@ -41,7 +43,9 @@ use StripState;
  */
 class HooksHandler implements
 	BeforePageDisplayHook,
+	ContentAlterParserOutputHook,
 	GalleryGetModesHook,
+	GetDoubleUnderscoreIDsHook,
 	ImageBeforeProduceHTMLHook,
 	InternalParseBeforeLinksHook,
 	OutputPageParserOutputHook,
@@ -238,20 +242,58 @@ class HooksHandler implements
 	 * @return bool
 	 */
 	public function onParserAfterParse( $parser, &$text, $stripState ): bool {
+		$this->addParsedContentModules( $parser->getOutput() );
+		return true;
+	}
+
+	/**
+	 * Hook: ContentAlterParserOutput
+	 *
+	 * Called after a page's content is parsed, by the legacy parser and by Parsoid alike. Parsoid
+	 * runs ParserAfterParse only for interface messages, never for the page's own text, so this
+	 * is where a page parsed with Parsoid gets its modules.
+	 *
+	 * @see https://www.mediawiki.org/wiki/Manual:Hooks/ContentAlterParserOutput
+	 *
+	 * @param \MediaWiki\Content\Content $content
+	 * @param \MediaWiki\Title\Title $title
+	 * @param ParserOutput $parserOutput
+	 */
+	public function onContentAlterParserOutput( $content, $title, $parserOutput ): void {
+		if ( $content->getModel() !== CONTENT_MODEL_WIKITEXT ) {
+			return;
+		}
+		$this->addParsedContentModules( $parserOutput );
+	}
+
+	/**
+	 * Hook: GetDoubleUnderscoreIDs
+	 *
+	 * Registers __NOIMAGEMODAL__ as a behavior switch, so Parsoid removes it from the page
+	 * instead of showing it as text.
+	 *
+	 * @see https://www.mediawiki.org/wiki/Manual:Hooks/GetDoubleUnderscoreIDs
+	 *
+	 * @param string[] &$doubleUnderscoreIDs
+	 */
+	public function onGetDoubleUnderscoreIDs( &$doubleUnderscoreIDs ): void {
+		$doubleUnderscoreIDs[] = 'BSC_NO_IMAGE_MODAL';
+	}
+
+	private function addParsedContentModules( ParserOutput $parserOutput ): void {
 		// Always add the styles fix on parsed pages; it doubles as the marker onBeforePageDisplay
 		// reads to load Bootstrap for the active skin (which the shared, skin agnostic parser
 		// cache cannot decide).
-		$parser->getOutput()->addModuleStyles( [ self::BOOTSTRAP_FIX_MODULE ] );
+		$parserOutput->addModuleStyles( [ self::BOOTSTRAP_FIX_MODULE ] );
 		$skin = $this->getBootstrapComponentsService()->getNameOfActiveSkin();
 		foreach ( $this->getBootstrapComponentsService()->getActiveComponents() as $activeComponent ) {
 			if ( !$this->getComponentLibrary()->isRegistered( $activeComponent ) ) {
 				continue;
 			}
 			foreach ( $this->getComponentLibrary()->getModulesFor( $activeComponent, 'vector' ) as $moduleName ) {
-				$this->addModuleToMatchingQueue( $parser->getOutput(), $moduleName );
+				$this->addModuleToMatchingQueue( $parserOutput, $moduleName );
 			}
 		}
-		return true;
 	}
 
 	/**

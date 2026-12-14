@@ -36,7 +36,13 @@
 		"BeforePageDisplay": {
 			"handler": "BootStrapHooks"
 		},
+		"ContentAlterParserOutput": {
+			"handler": "BootStrapHooks"
+		},
 		"GalleryGetModes": {
+			"handler": "BootStrapHooks"
+		},
+		"GetDoubleUnderscoreIDs": {
 			"handler": "BootStrapHooks"
 		},
 		"ImageBeforeProduceHTML": {

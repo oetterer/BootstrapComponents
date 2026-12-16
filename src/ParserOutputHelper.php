@@ -43,16 +43,6 @@ use MediaWiki\Title\Title;
 class ParserOutputHelper {
 
 	/**
-	 * To make sure, we only add the tracking category once.
-	 */
-	private bool $articleTracked = false;
-
-	/**
-	 * To make sure, we only add the error tracking category once.
-	 */
-	private bool $articleTrackedOnError = false;
-
-	/**
 	 * ParserOutputHelper constructor.
 	 *
 	 * Do not instantiate directly, but use {@see ApplicationFactory::getParserOutputHelper} instead.
@@ -63,14 +53,10 @@ class ParserOutputHelper {
 	}
 
 	/**
-	 * Adds the error tracking category to the current page if not done already.
+	 * Adds the error tracking category to the current page.
 	 */
 	public function addErrorTrackingCategory() {
-		if ( $this->articleTrackedOnError ) {
-			return;
-		}
 		$this->placeTrackingCategory( 'bootstrap-components-error-tracking-category' );
-		$this->articleTrackedOnError = true;
 	}
 
 	/**
@@ -89,14 +75,10 @@ class ParserOutputHelper {
 	}
 
 	/**
-	 * Adds the tracking category to the current page if not done already.
+	 * Adds the tracking category to the current page.
 	 */
 	public function addTrackingCategory() {
-		if ( $this->articleTracked ) {
-			return;
-		}
 		$this->placeTrackingCategory( 'bootstrap-components-tracking-category' );
-		$this->articleTracked = true;
 	}
 
 	/**
@@ -129,7 +111,7 @@ class ParserOutputHelper {
 	}
 
 	/**
-	 * Adds current page to the indicated tracking category, if not done already.
+	 * Adds current page to the indicated tracking category.
 	 *
 	 * @param String $trackingCategoryMessageName name of the message, containing the tracking category
 	 */

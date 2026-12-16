@@ -141,9 +141,9 @@ class ApplicationFactory {
 	 */
 	public function getParserOutputHelper( $parser = null ) {
 		if ( $parser === null ) {
-			$parser = MediaWikiServices::getInstance()->getParser();
+			return $this->getApplication( 'ParserOutputHelper', MediaWikiServices::getInstance()->getParser() );
 		}
-		return $this->getApplication( 'ParserOutputHelper', $parser );
+		return new ParserOutputHelper( $parser );
 	}
 
 	/**

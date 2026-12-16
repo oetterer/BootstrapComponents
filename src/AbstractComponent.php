@@ -282,11 +282,6 @@ abstract class AbstractComponent implements NestableInterface {
 	 */
 	private function augmentParserOutput() {
 		$this->getParserOutputHelper()->addTrackingCategory();
-		$modules = $this->getComponentLibrary()->getModulesFor(
-			$this->getComponentName(),
-			'vector'
-		);
-		$this->getParserOutputHelper()->addModules( $modules );
 	}
 
 	/**

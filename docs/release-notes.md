@@ -5,7 +5,7 @@
 Released on TBD
 
 Fixes:
-* fix pages parsed with Parsoid, the default from MediaWiki 1.47, showing `__NOIMAGEMODAL__` as text, and components added with parser functions such as `{{#bootstrap_button}}` missing their styles and scripts, and Bootstrap itself on skins that do not ship it. Pages already in the parser cache pick this up when they are purged or their cache entry expires
+* fix pages parsed with Parsoid, the default from MediaWiki 1.47, showing `__NOIMAGEMODAL__` as text, and missing the styles and scripts of components added with parser functions such as `{{#bootstrap_button}}`, and Bootstrap itself on skins that do not ship it. Pages already in the parser cache pick this up when they are purged or their cache entry expires
 * fix an error that stops VisualEditor, the action API and the REST API from rendering pages that use components under Parsoid
 * fix only the first page parsed in a request, such as in a job run, being added to the extension's tracking categories
 

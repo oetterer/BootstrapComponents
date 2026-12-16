@@ -20,10 +20,17 @@ use PHPUnit\Framework\TestCase;
  */
 class ParsoidPageRenderingTest extends TestCase {
 
-	public function testPageWithOnlyAParserFunctionComponentLoadsTheBootstrapStylesFix() {
+	public function testPageLoadsTheBootstrapStylesFix() {
 		$this->assertContains(
 			'ext.bootstrapComponents.bootstrap.fix',
-			$this->render( '{{#bootstrap_button: Main Page}}' )->getModuleStyles()
+			$this->render( 'Text' )->getModuleStyles()
+		);
+	}
+
+	public function testParserFunctionComponentLoadsItsModule() {
+		$this->assertContains(
+			'ext.bootstrapComponents.tooltip.fix',
+			$this->render( '{{#bootstrap_tooltip: Word|text=Tip}}' )->getModules()
 		);
 	}
 
@@ -34,12 +41,12 @@ class ParsoidPageRenderingTest extends TestCase {
 		);
 	}
 
-	public function testEveryPageWithAComponentErrorIsInTheErrorTrackingCategory() {
+	public function testComponentErrorOnALegacyPageAfterAParsoidPageIsInTheErrorTrackingCategory() {
 		$this->render( '{{#bootstrap_button:}}' );
 
 		$this->assertContains(
 			'Pages_with_bootstrap_component_errors',
-			$this->render( '{{#bootstrap_badge:}}' )->getCategoryNames()
+			$this->renderWithNewLegacyParser( '{{#bootstrap_badge:}}' )->getCategoryNames()
 		);
 	}
 
@@ -56,10 +63,22 @@ class ParsoidPageRenderingTest extends TestCase {
 
 		return MediaWikiServices::getInstance()->getContentRenderer()->getParserOutput(
 			new WikitextContent( $wikitext ),
-			Title::makeTitle( NS_MAIN, 'ParsoidPageRenderingTest' ),
+			$this->title(),
 			null,
 			$parserOptions
 		);
+	}
+
+	private function renderWithNewLegacyParser( string $wikitext ): ParserOutput {
+		return MediaWikiServices::getInstance()->getParserFactory()->create()->parse(
+			$wikitext,
+			$this->title(),
+			ParserOptions::newFromAnon()
+		);
+	}
+
+	private function title(): Title {
+		return Title::makeTitle( NS_MAIN, 'ParsoidPageRenderingTest' );
 	}
 
 }

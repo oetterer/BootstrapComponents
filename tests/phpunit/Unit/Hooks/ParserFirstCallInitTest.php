@@ -93,7 +93,7 @@ class ParserFirstCallInitTest extends TestCase {
 		$registeredParserHooks = [];
 		$extractionParser = $this->getMockBuilder(Parser::class )
 			->disableOriginalConstructor()
-			->setMethods( [ 'setFunctionHook', 'setHook', 'getOutput', 'getPage' ] )
+			->setMethods( [ 'setFunctionHook', 'setHook' ] )
 			->getMock();
 		$extractionParser->expects( $this->exactly( 5 ) )
 			->method( 'setFunctionHook' )

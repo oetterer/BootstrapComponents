@@ -278,13 +278,6 @@ abstract class AbstractComponent implements NestableInterface {
 	}
 
 	/**
-	 * Performs all the mandatory actions on the parser output for the component class.
-	 */
-	private function augmentParserOutput() {
-		$this->getParserOutputHelper()->addTrackingCategory();
-	}
-
-	/**
 	 * Initializes the attributes, id and stores the original parser request.
 	 *
 	 * @param ParserRequest $parserRequest
@@ -295,7 +288,7 @@ abstract class AbstractComponent implements NestableInterface {
 		$this->id = $this->getValueFor( 'id' ) !== false
 			? (string) $this->getValueFor( 'id' )
 			: $this->getNestingController()->generateUniqueId( $this->getComponentName() );
-		$this->augmentParserOutput();
+		$this->getParserOutputHelper()->addTrackingCategory();
 	}
 
 	/**

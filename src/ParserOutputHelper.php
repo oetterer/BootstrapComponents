@@ -60,21 +60,6 @@ class ParserOutputHelper {
 	}
 
 	/**
-	 * Adds the supplied modules to the parser output.
-	 *
-	 * @param array $modulesToAdd
-	 *
-	 * @deprecated use \MediaWiki\Extension\BootstrapComponents\BootstrapComponentsService::registerComponentAsActive
-	 */
-	public function addModules( $modulesToAdd ) {
-		$parserOutput = $this->getParser()->getOutput();
-		if ( is_a( $parserOutput, ParserOutput::class ) ) {
-			// Q: when do we expect \Parser->getOutput() no to be a \ParserOutput? A:During tests.
-			$parserOutput->addModules( $modulesToAdd );
-		}
-	}
-
-	/**
 	 * Adds the tracking category to the current page.
 	 */
 	public function addTrackingCategory() {

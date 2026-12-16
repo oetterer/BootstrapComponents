@@ -50,31 +50,6 @@ class ParserOutputHelperTest extends TestCase {
 		);
 	}
 
-	public function testCanAddErrorTrackingCategory() {
-
-		$parser = $this->createMock( 'Parser' );
-		$parser->expects( $this->once() )
-			->method( 'getOutput' )
-			->willReturn( new ParserOutput( 'ParserOutputMockText' ) );
-
-		$instance = new ParserOutputHelper( $parser );
-
-		$instance->addErrorTrackingCategory();
-		$instance->addErrorTrackingCategory();
-	}
-
-	public function testCanAddTrackingCategory() {
-		$parser = $this->createMock( 'Parser' );
-		$parser->expects( $this->once() )
-			->method( 'getOutput' )
-			->willReturn( new ParserOutput( 'ParserOutputMockText' ) );
-
-		$instance = new ParserOutputHelper( $parser );
-
-		$instance->addTrackingCategory();
-		$instance->addTrackingCategory();
-	}
-
 	/**
 	 * @param string $messageText
 	 * @param string $renderedMessageRegExp

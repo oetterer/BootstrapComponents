@@ -89,10 +89,10 @@ class HooksHandler implements
 	 * Loads Bootstrap for the active skin: Extension:Bootstrap's stylesheet and script are each
 	 * added only when the skin does not put its own on the page, so a single copy of each is on
 	 * the page, and only where the page rendered parsed content, the same scope in which
-	 * onParserAfterParse adds the styles fix. Component initialization waits on whichever module
-	 * carries this skin's Bootstrap, the modules are named in a config variable set on every page:
-	 * content can also arrive after page display (live preview on an edit page), and the init
-	 * scripts loaded with it read the variable and fetch the named module on demand.
+	 * addParsedContentModules adds the styles fix. Component initialization waits on whichever
+	 * module carries this skin's Bootstrap, the modules are named in a config variable set on
+	 * every page: content can also arrive after page display (live preview on an edit page), and
+	 * the init scripts loaded with it read the variable and fetch the named module on demand.
 	 *
 	 * @see https://www.mediawiki.org/wiki/Manual:Hooks/BeforePageDisplay
 	 */
@@ -249,9 +249,8 @@ class HooksHandler implements
 	/**
 	 * Hook: ContentAlterParserOutput
 	 *
-	 * Called after a page's content is parsed, by the legacy parser and by Parsoid alike. Parsoid
-	 * runs ParserAfterParse only for interface messages, never for the page's own text, so this
-	 * is where a page parsed with Parsoid gets its modules.
+	 * Parsoid runs ParserAfterParse only for extension tags, so on a page parsed with Parsoid,
+	 * parser-function components get their modules only from here.
 	 *
 	 * @see https://www.mediawiki.org/wiki/Manual:Hooks/ContentAlterParserOutput
 	 *

@@ -30,7 +30,6 @@ use Closure;
 use MediaWiki\Extension\BootstrapComponents\ApplicationFactory;
 use MediaWiki\Extension\BootstrapComponents\ComponentLibrary;
 use MediaWiki\Extension\BootstrapComponents\NestingController;
-use MediaWiki\Extension\BootstrapComponents\ParserOutputHelper;
 use MediaWiki\Parser\Parser;
 use ReflectionClass;
 
@@ -45,19 +44,11 @@ use ReflectionClass;
  */
 class ParserFirstCallInit {
 
-	private readonly ParserOutputHelper $parserOutputHelper;
-
-	/**
-	 * ParserFirstCallInit constructor.
-	 *
-	 * @throws RuntimeException  cascading {@see \BootstrapComponents\ApplicationFactory::getParserOutputHelper}
-	 */
 	public function __construct(
 		private readonly Parser $parser,
 		private readonly ComponentLibrary $componentLibrary,
 		private readonly NestingController $nestingController,
 	) {
-		$this->parserOutputHelper = ApplicationFactory::getInstance()->getParserOutputHelper( $parser );
 	}
 
 	/**
@@ -109,13 +100,6 @@ class ParserFirstCallInit {
 	}
 
 	/**
-	 * @return ParserOutputHelper
-	 */
-	protected function getParserOutputHelper() {
-		return $this->parserOutputHelper;
-	}
-
-	/**
 	 * Creates the callback to be registered with {@see \Parser::setFunctionHook} or {@see \Parser::setHook}.
 	 *
 	 * @param string $componentName
@@ -126,20 +110,23 @@ class ParserFirstCallInit {
 
 		$componentLibrary = $this->getComponentLibrary();
 		$nestingController = $this->getNestingController();
-		$parserOutputHelper = $this->getParserOutputHelper();
 
-		return function() use ( $componentName, $componentLibrary, $nestingController, $parserOutputHelper ) {
-
-			$componentClass = $componentLibrary->getClassFor( $componentName );
-			$objectReflection = new ReflectionClass( $componentClass );
-			/** @var \MediaWiki\Extension\BootstrapComponents\AbstractComponent $object */
-			$object = $objectReflection->newInstanceArgs( [ $componentLibrary, $parserOutputHelper, $nestingController ] );
+		return function() use ( $componentName, $componentLibrary, $nestingController ) {
 
 			$parserRequest = ApplicationFactory::getInstance()->getNewParserRequest(
 				func_get_args(),
 				$componentLibrary->isParserFunction( $componentName ),
 				$componentName
 			);
+			$parserOutputHelper = ApplicationFactory::getInstance()->getParserOutputHelper(
+				$parserRequest->getParser()
+			);
+
+			$componentClass = $componentLibrary->getClassFor( $componentName );
+			$objectReflection = new ReflectionClass( $componentClass );
+			/** @var \MediaWiki\Extension\BootstrapComponents\AbstractComponent $object */
+			$object = $objectReflection->newInstanceArgs( [ $componentLibrary, $parserOutputHelper, $nestingController ] );
+
 			return $object->parseComponent( $parserRequest );
 		};
 	}

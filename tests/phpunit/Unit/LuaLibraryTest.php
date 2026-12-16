@@ -59,7 +59,7 @@ class LuaLibraryTest extends LuaLibraryTestBase {
 	 *
 	 * @return array
 	 */
-	public function dataProviderFunctionTest() {
+	public static function dataProviderFunctionTest() {
 
 		return [
 			[ 'parse' ],

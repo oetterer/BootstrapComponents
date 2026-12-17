@@ -1,0 +1,26 @@
+{
+	"@metadata": {
+		"authors": [
+			"Saraiki",
+			"Tauqeerkhansurani"
+		]
+	},
+	"bootstrap-components-desc": "مدیراں کوں Twitter Bootstrap دے کجھ اجزاء تک آسان رسائی ݙیوݨ دا مقصد ہے",
+	"bootstrap-components-error-tracking-category": "Bootstrap جز غلطیاں آلے ورقے",
+	"bootstrap-components-close-element": "بند کرو",
+	"bootstrap-components-image-modal-source-button": "ماخذ ݙیکھو",
+	"bootstrap-components-carousel-slide-label": "سلائیڈ $1",
+	"bootstrap-components-lua-error-no-component": "mw.bootstrap.parse کیتے کوئی جز ناں کائنی ݙتا ڳیا۔",
+	"bootstrap-components-lua-error-invalid-component": "mw.bootstrap.parse کوں غلط جز ناں ݙتا ڳیا: $1۔",
+	"bootstrap-components-badge-content-missing": "ایں بیج کیتے عبارت مقرر کرݨا چاہیدا ہے۔",
+	"bootstrap-components-button-target-missing": "ایں بٹن کیتے ہدف مقرر کرݨا چاہیدا ہے۔",
+	"bootstrap-components-button-target-invalid": "ایں بٹن کیتے درست ہدف مقرر کرݨا چاہیدا ہے۔",
+	"bootstrap-components-carousel-images-missing": "کیروسل وچ کوئی تصویر مقرر کائنی۔",
+	"bootstrap-components-glyph-icon-name-missing": "آئیکن ناں مقرر کرݨا چاہیدا ہے۔",
+	"bootstrap-components-label-content-missing": "لیبل عبارت مقرر کرݨا چاہیدا ہے۔",
+	"bootstrap-components-modal-text-missing": "ایں موڈل بٹن کیتے عبارت مقرر کرݨا چاہیدا ہے۔",
+	"bootstrap-components-popover-heading-missing": "ایں پاپ اوور کیتے سرخی مقرر کرݨا چاہیدا ہے۔",
+	"bootstrap-components-popover-text-missing": "ایں پاپ اوور کیتے عبارت مقرر کرݨا چاہیدا ہے۔",
+	"bootstrap-components-tooltip-content-missing": "ایں ٹول ٹپ دی عبارت خاصیت غائب ہے، تاں اصل ٹول ٹپ وی غائب ہے۔",
+	"bootstrap-components-tooltip-target-missing": "تُساں عبارت یا تصویر مقرر کرو جیندے نال ٹول ٹپ شامل تھیوے۔"
+}
